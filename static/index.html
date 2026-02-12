@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOOMOV - AI Movie Recommendations</title>
+    <title>MOOMOV - AI Movie Recommendations (Development)</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <div class="container">
         <!-- Header -->
         <header>
-            <h1 class="logo">maomov</h1>
+            <h1 class="logo">maomov <span style="font-size: 12px; background: #FFD700; color: #000; padding: 2px 8px; border-radius: 5px; margin-left: 10px;">DEV</span></h1>
             <nav>
                 <button class="nav-btn" onclick="showSection('search')">Search</button>
                 <button class="nav-btn" onclick="showSection('favourites')">Favourites</button>
@@ -35,6 +35,21 @@
                     </button>
                 </div>
                 <p class="search-tagline">Enter your mood and we'll recommend movies based on how you feel.</p>
+                
+                <!-- Experimental Features -->
+                <div class="experimental-features" style="margin-top: 20px; padding: 15px; background: rgba(255, 215, 0, 0.1); border-radius: 10px; border: 2px solid rgba(255, 215, 0, 0.3);">
+                    <h3 style="color: #FFD700; font-size: 16px; margin: 0 0 10px 0;">🚀 Experimental Features</h3>
+                    <div style="display: flex; gap: 20px; align-items: center;">
+                        <label style="color: #fff; font-size: 14px;">
+                            <input type="checkbox" id="high-rated-only" style="margin-right: 8px;">
+                            Only show highly-rated movies (7.0+)
+                        </label>
+                        <label style="color: #fff; font-size: 14px;">
+                            <input type="checkbox" id="recent-movies" style="margin-right: 8px;">
+                            Prefer recent releases
+                        </label>
+                    </div>
+                </div>
             </div>
 
             <!-- Language Selection (Hidden by default) -->

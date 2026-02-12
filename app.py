@@ -10,6 +10,14 @@ import re
 from dotenv import load_dotenv
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+"""
+MOOMOV - Development Branch
+This branch contains experimental features and new functionality being tested:
+- Advanced filtering options (rating filters, recent releases)
+- Enhanced UI with experimental feature flags
+- Testing new movie recommendation algorithms
+"""
+
 # Load environment variables from .env file
 load_dotenv()
 
@@ -609,6 +617,12 @@ def get_history():
 if __name__ == '__main__':
     init_db()
     print("Database initialized!")
-    print("Starting MOOMOV server...")
+    print("=" * 60)
+    print("Starting MOOMOV server - DEVELOPMENT BRANCH")
+    print("This version includes experimental features:")
+    print("  - Advanced rating filters")
+    print("  - Recent release preferences")
+    print("  - Enhanced movie recommendations")
+    print("=" * 60)
     print("Make sure to set GEMINI_API_KEY and TMDB_API_KEY environment variables")
     app.run(debug=True, host='0.0.0.0', port=5000)
