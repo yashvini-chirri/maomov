@@ -4,13 +4,13 @@ MOOMOV is a full-stack AI-powered movie recommendation website that suggests mov
 
 ## Features
 
-- 🎭 **Mood-Based Recommendations**: Enter your mood and get personalized movie suggestions
-- 🤖 **AI-Powered**: Uses Google Gemini API to intelligently map moods to movie genres
-- 🎬 **Rich Movie Data**: Displays movie titles, posters, overviews, and ratings from TMDB
-- ⭐ **Favorites System**: Save your favorite movies to a personal collection
-- 📜 **Search History**: Track all your mood searches with timestamps
-- 💾 **SQLite Database**: Persistent storage for favorites and search history
-- 🎨 **Modern UI**: Beautiful, responsive design with smooth animations
+ **Mood-Based Recommendations**: Enter your mood and get personalized movie suggestions
+ **AI-Powered**: Uses Google Gemini API to intelligently map moods to movie genres
+ *Rich Movie Data**: Displays movie titles, posters, overviews, and ratings from TMDB
+ **Favorites System**: Save your favorite movies to a personal collection
+ **Search History**: Track all your mood searches with timestamps
+ **SQLite Database**: Persistent storage for favorites and search history
+ **Modern UI**: Beautiful, responsive design with smooth animations
 
 ## Architecture
 
@@ -291,4 +291,4 @@ For issues or questions:
 
 ---
 
-**Enjoy discovering movies with MOOMOV! 🎬🍿**
+**Enjoy discovering movies with MOOMOV! **
