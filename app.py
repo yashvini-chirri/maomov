@@ -28,35 +28,9 @@ genai.configure(api_key=GEMINI_API_KEY)
 DATABASE = 'movies.db'
 
 def init_db():
-    """Initialize the SQLite database with required tables"""
-    conn = sqlite3.connect(DATABASE)
-    cursor = conn.cursor()
-    
-    # Create favourites table
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS favourites (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            movie_id INTEGER UNIQUE,
-            title TEXT NOT NULL,
-            poster_path TEXT,
-            overview TEXT,
-            rating REAL,
-            added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    ''')
-    
-    # Create history table
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS history (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            mood TEXT NOT NULL,
-            genres TEXT,
-            searched_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    ''')
-    
-    conn.commit()
-    conn.close()
+    """Initialize the SQLite database - minimal version for search only"""
+    # No database needed for basic search functionality
+    pass
 
 def get_db_connection():
     """Get a database connection"""
@@ -488,15 +462,7 @@ def search_movies():
         # Get movies from TMDB with language filter
         movies = get_movies_from_tmdb(genres, language)
         
-        # Save to history
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        cursor.execute(
-            'INSERT INTO history (mood, genres) VALUES (?, ?)',
-            (mood, f"{', '.join(genres)} ({language.title()})")
-        )
-        conn.commit()
-        conn.close()
+        # No history saving in minimal version
         
         return jsonify({
             'mood': mood,
@@ -508,107 +474,9 @@ def search_movies():
         print(f"Error in search_movies: {e}")
         return jsonify({'error': str(e)}), 500
 
-@app.route('/api/save', methods=['POST'])
-def save_favourite():
-    """Save a movie to favourites"""
-    try:
-        data = request.json
-        movie_id = data.get('id')
-        title = data.get('title')
-        poster = data.get('poster')
-        overview = data.get('overview')
-        rating = data.get('rating')
-        
-        if not movie_id or not title:
-            return jsonify({'error': 'Movie ID and title are required'}), 400
-        
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        
-        try:
-            cursor.execute(
-                'INSERT INTO favourites (movie_id, title, poster_path, overview, rating) VALUES (?, ?, ?, ?, ?)',
-                (movie_id, title, poster, overview, rating)
-            )
-            conn.commit()
-            message = 'Movie added to favourites'
-        except sqlite3.IntegrityError:
-            message = 'Movie already in favourites'
-        
-        conn.close()
-        
-        return jsonify({'message': message})
-    except Exception as e:
-        print(f"Error in save_favourite: {e}")
-        return jsonify({'error': str(e)}), 500
-
-@app.route('/api/favourites', methods=['GET'])
-def get_favourites():
-    """Get all favourite movies"""
-    try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        cursor.execute('SELECT movie_id, title, poster_path, overview, rating, added_at FROM favourites ORDER BY added_at DESC')
-        favourites = cursor.fetchall()
-        conn.close()
-        
-        movies = []
-        for fav in favourites:
-            movies.append({
-                'id': fav['movie_id'],
-                'title': fav['title'],
-                'poster': fav['poster_path'],
-                'overview': fav['overview'],
-                'rating': fav['rating'],
-                'added_at': fav['added_at']
-            })
-        
-        return jsonify({'favourites': movies})
-    except Exception as e:
-        print(f"Error in get_favourites: {e}")
-        return jsonify({'error': str(e)}), 500
-
-@app.route('/api/favourites/<int:movie_id>', methods=['DELETE'])
-def delete_favourite(movie_id):
-    """Remove a movie from favourites"""
-    try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        cursor.execute('DELETE FROM favourites WHERE movie_id = ?', (movie_id,))
-        conn.commit()
-        conn.close()
-        
-        return jsonify({'message': 'Movie removed from favourites'})
-    except Exception as e:
-        print(f"Error in delete_favourite: {e}")
-        return jsonify({'error': str(e)}), 500
-
-@app.route('/api/history', methods=['GET'])
-def get_history():
-    """Get search history"""
-    try:
-        conn = get_db_connection()
-        cursor = conn.cursor()
-        cursor.execute('SELECT mood, genres, searched_at FROM history ORDER BY searched_at DESC LIMIT 20')
-        history = cursor.fetchall()
-        conn.close()
-        
-        history_list = []
-        for item in history:
-            history_list.append({
-                'mood': item['mood'],
-                'genres': item['genres'],
-                'searched_at': item['searched_at']
-            })
-        
-        return jsonify({'history': history_list})
-    except Exception as e:
-        print(f"Error in get_history: {e}")
-        return jsonify({'error': str(e)}), 500
-
 if __name__ == '__main__':
     init_db()
-    print("Database initialized!")
-    print("Starting MOOMOV server...")
+    print("Starting MOOMOV Minimal Search server...")
+    print("This is a minimal version with core search functionality only")
     print("Make sure to set GEMINI_API_KEY and TMDB_API_KEY environment variables")
     app.run(debug=True, host='0.0.0.0', port=5000)

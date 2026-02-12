@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOOMOV - AI Movie Recommendations</title>
+    <title>MOOMOV - Movie Search (Minimal)</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -12,9 +12,7 @@
         <header>
             <h1 class="logo">maomov</h1>
             <nav>
-                <button class="nav-btn" onclick="showSection('search')">Search</button>
-                <button class="nav-btn" onclick="showSection('favourites')">Favourites</button>
-                <button class="nav-btn" onclick="showSection('history')">History</button>
+                <button class="nav-btn" onclick="showSection('search')">Movie Search</button>
             </nav>
         </header>
 
@@ -102,20 +100,6 @@
                 <div id="movies-grid" class="movies-grid"></div>
             </div>
         </section>
-
-        <!-- Favourites Section -->
-        <section id="favourites-section" class="section">
-            <h2>Your Favourite Movies</h2>
-            <div id="favourites-grid" class="movies-grid"></div>
-            <p id="no-favourites" class="empty-message" style="display: none;">No favourite movies yet. Start searching!</p>
-        </section>
-
-        <!-- History Section -->
-        <section id="history-section" class="section">
-            <h2>Search History</h2>
-            <div id="history-list" class="history-list"></div>
-            <p id="no-history" class="empty-message" style="display: none;">No search history yet.</p>
-        </section>
     </div>
 
     <!-- Movie Card Template (Hidden) -->
@@ -134,9 +118,6 @@
                 <div class="movie-actions">
                     <button class="trailer-btn">
                         🎬 View Trailer
-                    </button>
-                    <button class="save-btn">
-                        <span class="heart">♡</span> Save to Favourites
                     </button>
                 </div>
             </div>
